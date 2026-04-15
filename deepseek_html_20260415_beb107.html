@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Farcaster Generative Art - Dynamic NFT Art</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:title" content="Farcaster Generative Art">
+    <meta property="og:description" content="Dynamic generative art that evolves with Farcaster network metrics. Each piece is uniquely generated with random traits.">
+    <meta property="og:image" content="https://yourdomain.com/images/preview.png">
+    <meta property="og:url" content="https://yourdomain.com">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Farcaster Generative Art">
+    <meta name="twitter:description" content="Dynamic generative art that evolves with Farcaster network metrics">
+    <meta name="twitter:image" content="https://yourdomain.com/images/preview.png">
+    
+    <!-- Farcaster Frame v2 Support -->
+    <meta name="fc:frame" content="vNext">
+    <meta name="fc:frame:image" content="https://yourdomain.com/api/og">
+    <meta name="fc:frame:post_url" content="https://yourdomain.com/api/frame">
+    <meta name="fc:frame:button:1" content="🎨 Generate Art">
+    <meta name="fc:frame:button:2" content="💎 Mint">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="logo">🎨 Farcaster Art</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#traits">Traits</a>
+                <a href="https://warpcast.com/~/channel/farcaster-art" target="_blank">Farcaster</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <h1>Generative Art<br>That Evolves With <span class="highlight">Farcaster</span></h1>
+            <p>Each piece is unique, determined by your token traits and real-time network engagement. <br>Click "Mint New Token" to generate a unique piece with random traits.</p>
+        </section>
+
+        <section class="art-container">
+            <div class="canvas-wrapper">
+                <canvas id="artCanvas" width="700" height="700"></canvas>
+            </div>
+            
+            <div class="metrics-panel">
+                <div class="metrics-title">🌿 FARCASTER NETWORK METRICS <span class="badge">50% REDUCED WEIGHTING</span></div>
+                
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-name">📊 DAU (Daily Active Users)</div>
+                        <div class="metric-value" id="dauValue">50,000</div>
+                        <div class="metric-range">Range: 0 - 100,000</div>
+                        <div class="metric-effect">🎨 Weight: 5.0x → FRACTAL DEPTH</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-name">📈 MAU (Monthly Active Users)</div>
+                        <div class="metric-value" id="mauValue">250,000</div>
+                        <div class="metric-range">Range: 0 - 500,000</div>
+                        <div class="metric-effect">🎨 Weight: 4.0x → Color Intensity</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-name">⚡ Reaction Velocity</div>
+                        <div class="metric-value" id="reactionValue">450</div>
+                        <div class="metric-range">Range: 0 - 1,000 / min</div>
+                        <div class="metric-effect">🎨 Weight: 6.0x → Pattern Detail</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-name">💬 Cast Volume</div>
+                        <div class="metric-value" id="castValue">25,000</div>
+                        <div class="metric-range">Range: 0 - 50,000 / hr</div>
+                        <div class="metric-effect">🎨 Weight: 5.0x → FRACTAL COMPLEXITY</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-name">🌱 User Growth</div>
+                        <div class="metric-value" id="growthValue">5,000</div>
+                        <div class="metric-range">Range: 0 - 10,000 / day</div>
+                        <div class="metric-effect">🎨 Weight: 7.5x → Glitch Intensity</div>
+                    </div>
+                </div>
+
+                <div class="traits-panel">
+                    <div class="traits-title">✨ TOKEN TRAITS (Randomly Generated at Mint)</div>
+                    <div class="traits-grid" id="traitsGrid">
+                        <!-- Filled by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item"><div class="legend-color" style="background: #ff0040;"></div><span>DAU → FRACTAL DEPTH (5x)</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background: #00ff88;"></div><span>MAU → Color (4x)</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background: #ffd700;"></div><span>Reactions → Detail (6x)</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background: #ff00ff;"></div><span>Cast → FRACTAL COMPLEXITY (5x)</span></div>
+                    <div class="legend-item"><div class="legend-color" style="background: #00ccff;"></div><span>Growth → Glitch (7.5x)</span></div>
+                </div>
+                
+                <div class="debug-panel" id="debugPanel">
+                    🎨 Ready! Click buttons below to generate art.
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="randomSeedBtn" class="btn-primary">🎲 Mint New Token</button>
+                <button id="randomMetricsBtn" class="btn-secondary">📡 Random Network State</button>
+                <button id="maxEngagementBtn" class="btn-max">⚡ MAX ENGAGEMENT</button>
+                <button id="lowEngagementBtn" class="btn-secondary">🐌 LOW ENGAGEMENT</button>
+                <button id="exportBtn" class="btn-secondary">📸 Export PNG</button>
+                <button id="resetBtn" class="btn-secondary">🔄 Reset to Default</button>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <h2>How It Works</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🎨</div>
+                    <h3>Token Traits</h3>
+                    <p>Each mint generates unique traits including Fractal Type, Pattern, Density, Edge Style, Motion, Color Mood, and Glitch Type. Over 10,000+ possible combinations.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">📊</div>
+                    <h3>Network Metrics</h3>
+                    <p>DAU, MAU, Reaction Velocity, Cast Volume, and User Growth from Farcaster dynamically affect the art's appearance in real-time.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🔮</div>
+                    <h3>Dynamic Evolution</h3>
+                    <p>The art evolves with Farcaster engagement - more activity means more complex, vibrant, and glitchy visuals.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🧬</div>
+                    <h3>Fractal Types</h3>
+                    <p>10 different fractal algorithms: Mandelbrot, Julia, Burning Ship, Tricorn, Phoenix, Celtic, Sierpinski, Barnsley, Dragon, and Koch.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="traits-section" id="traits">
+            <h2>Available Traits</h2>
+            <div class="traits-showcase">
+                <div class="trait-category">
+                    <h3>FRACTAL TYPE</h3>
+                    <p>Mandelbrot, Julia, Burning Ship, Tricorn, Phoenix, Celtic, Sierpinski, Barnsley, Dragon, Koch</p>
+                </div>
+                <div class="trait-category">
+                    <h3>PATTERN</h3>
+                    <p>Voronoi, Galaxy, Lightning, Hexagonal, Flower, Star, Plasma, SpiralGalaxy, CrystalCluster, Fireworks, Ripple, Kaleidoscope</p>
+                </div>
+                <div class="trait-category">
+                    <h3>DENSITY</h3>
+                    <p>Light, Medium, Dense, Very Dense</p>
+                </div>
+                <div class="trait-category">
+                    <h3>EDGE STYLE</h3>
+                    <p>Sharp, Soft, Glowing, Neon</p>
+                </div>
+                <div class="trait-category">
+                    <h3>COLOR MOOD</h3>
+                    <p>Neon, Electric, Rainbow, Hypercolor</p>
+                </div>
+                <div class="trait-category">
+                    <h3>GLITCH TYPE</h3>
+                    <p>RGB Split, Chromatic, Wave, Scanlines</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>Built with ❤️ for the Farcaster ecosystem</p>
+            <div class="footer-links">
+                <a href="https://github.com/yourusername/farcaster-art" target="_blank">GitHub</a>
+                <a href="https://warpcast.com/~/channel/farcaster-art" target="_blank">Warpcast</a>
+                <a href="#" id="shareBtn">Share</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/art-engine.js"></script>
+</body>
+</html>
